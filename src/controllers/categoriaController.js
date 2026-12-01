@@ -112,10 +112,17 @@ atualizarCategoria: async (req, res) => {
                 categoria: categoriaDeletada
             });
         } catch (error) {
-            return res.status(500).json({
+            if (error.code === 'P2025'){
+                return res.status(404).json({
                 sucesso: false,
-                erro: error.message
+                mensagem:'cateoria não encintrada'
+        
             });
+        }
+        if (error.code === 'P2003'){
+        add
+
+            })
         }
     }
 };    
