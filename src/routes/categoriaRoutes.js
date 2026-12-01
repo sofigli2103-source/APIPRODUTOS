@@ -4,6 +4,7 @@ const categoriaController= require ('../controllers/categoriaController');
 
 router.post('/novo', categoriaController.criarCategoria);
 router.get('/listar', categoriaController.listarCategoria);
+router.get('/listarPorId', categoriaController.listarPorId); 
 router.put('/:codigo', categoriaController.atualizarCategoria);
 router.delete('/:codigo', categoriaController.deletarCategoria);
 router.put('/atualizar/:id', categoriaController.atualizarCategoria);

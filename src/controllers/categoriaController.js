@@ -26,7 +26,15 @@ const categoriaController = {
       return res.status(201).json({
         sucesso: true, categoria: novaCategoria
     });
-    }catch (error) {
+} catch (error){
+    if ( error.code === 'P2022'){
+        return res.status(409).json({
+            sucesso: false,
+            mensagem: 'esta categoria já existe'
+        })
+    }
+
+   
       return res.status(500).json({
         sucesso: false,
         erro: error.message
