@@ -23,15 +23,18 @@ model Produto {
   total        Decimal  @db.Decimal(10, 2)
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
+  // 1 PARTE DO VINCUL: COLUNA QUE GUARDA O NUMERO (ID) DA Categoria DESTE
+  categoriaId Int
 
   @@map("produtos")
 }
-
+// 2. parte do vinculo: conecta o campo "categoriaId" desta tabela  ao "id"
 model Categoria {
   id           Int       @id @default(autoincrement())
   codigo       Int       @unique
   descricao    String
   criadoEm     DateTime  @default(now())
   atualizadoEm DateTime  @updatedAt
+  produtos Produto[]
   @@map("categorias")
 }
